@@ -43,248 +43,283 @@
         <span class="editor-dot green"></span>
         <span class="editor-filename">program06.c</span>
       </div>
-      <textarea class="editor-textarea" id="codeBox" spellcheck="false">#include <stdio.h>
+      <textarea class="editor-textarea" id="codeBox" spellcheck="false">
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
-struct student
+typedef struct Node
 {
-    char usn[20], name[30], prog[20], phone[15];
-    int sem;
-    struct student *next;
-};
+    char USN[20];
+    char Name[50];
+    char Programme[30];
+    int Sem;
+    char PhNo[15];
 
-typedef struct student *NODE;
+    struct Node *next;
+} Nd;
 
-/* Function to create a new node */
-NODE getnode()
+Nd *head = NULL;
+
+void create()
 {
-    NODE p;
+    Nd *n;
+    int N, i;
 
-    p = (NODE)malloc(sizeof(struct student));
+    printf("\nEnter the number of students: ");
+    scanf("%d", &N);
 
-    if (p == NULL)
+    for (i = 1; i <= N; i++)
     {
-        printf("Memory allocation failed\n");
-        exit(1);
+        n = (Nd *)malloc(sizeof(Nd));
+
+        printf("\nEnter details of Student %d\n", i);
+
+        printf("Enter USN: ");
+        scanf("%s", n->USN);
+
+        printf("Enter Name: ");
+        scanf(" %[^\n]", n->Name);
+
+        printf("Enter Programme: ");
+        scanf(" %[^\n]", n->Programme);
+
+        printf("Enter Semester: ");
+        scanf("%d", &n->Sem);
+
+        printf("Enter Phone Number: ");
+        scanf("%s", n->PhNo);
+
+        n->next = head;
+        head = n;
     }
 
-    printf("USN: ");
-    scanf("%19s", p->usn);
-
-    printf("Name: ");
-    scanf("%29s", p->name);
-
-    printf("Programme: ");
-    scanf("%19s", p->prog);
-
-    printf("Semester: ");
-    scanf("%d", &p->sem);
-
-    printf("Phone: ");
-    scanf("%14s", p->phone);
-
-    p->next = NULL;
-
-    return p;
+    printf("\nSLL created successfully using front insertion.\n");
 }
 
-/* Insert at front */
-NODE insertFront(NODE head)
+void display()
 {
-    NODE p = getnode();
-
-    p->next = head;
-    head = p;
-
-    return head;
-}
-
-/* Insert at end */
-NODE insertEND(NODE head)
-{
-    NODE p = getnode();
-    NODE cur;
-
-    if (head == NULL)
-        return p;
-
-    cur = head;
-
-    while (cur->next != NULL)
-        cur = cur->next;
-
-    cur->next = p;
-
-    return head;
-}
-
-/* Delete at front */
-NODE deleteFront(NODE head)
-{
-    NODE temp;
+    Nd *p;
+    int count = 0;
 
     if (head == NULL)
     {
-        printf("List is empty\n");
-        return NULL;
+        printf("\nSLL is empty.\n");
+        return;
     }
 
-    temp = head;
+    p = head;
 
-    printf("Deleted Student: %s\n", temp->usn);
+    printf("\n---------------------------------------------------------------\n");
+    printf("USN\t\tName\t\tProgramme\tSem\tPhone\n");
+    printf("---------------------------------------------------------------\n");
 
-    head = head->next;
+    while (p != NULL)
+    {
+        printf("%s\t\t%s\t\t%s\t\t%d\t%s\n",
+               p->USN,
+               p->Name,
+               p->Programme,
+               p->Sem,
+               p->PhNo);
 
-    free(temp);
+        p = p->next;
+        count++;
+    }
 
-    return head;
+    printf("---------------------------------------------------------------\n");
+    printf("Number of nodes = %d\n", count);
 }
 
-/* Delete at end */
-NODE deleteEnd(NODE head)
+void insertLast()
 {
-    NODE cur, prev;
+    Nd *p, *n;
+
+    n = (Nd *)malloc(sizeof(Nd));
+
+    printf("\nEnter Student Details\n");
+
+    printf("Enter USN: ");
+    scanf("%s", n->USN);
+
+    printf("Enter Name: ");
+    scanf(" %[^\n]", n->Name);
+
+    printf("Enter Programme: ");
+    scanf(" %[^\n]", n->Programme);
+
+    printf("Enter Semester: ");
+    scanf("%d", &n->Sem);
+
+    printf("Enter Phone Number: ");
+    scanf("%s", n->PhNo);
+
+    n->next = NULL;
 
     if (head == NULL)
     {
-        printf("List is Empty\n");
-        return NULL;
+        head = n;
+        return;
+    }
+
+    p = head;
+
+    while (p->next != NULL)
+        p = p->next;
+
+    p->next = n;
+
+    printf("\nStudent inserted at the end.\n");
+}
+
+void deleteLast()
+{
+    Nd *p, *q;
+
+    if (head == NULL)
+    {
+        printf("\nSLL is empty. Deletion not possible.\n");
+        return;
     }
 
     if (head->next == NULL)
     {
-        printf("Deleted Student: %s\n", head->usn);
+        p = head;
+        head = NULL;
+        free(p);
 
-        free(head);
-
-        return NULL;
-    }
-
-    prev = NULL;
-    cur = head;
-
-    while (cur->next != NULL)
-    {
-        prev = cur;
-        cur = cur->next;
-    }
-
-    printf("Deleted Student: %s\n", cur->usn);
-
-    prev->next = NULL;
-
-    free(cur);
-
-    return head;
-}
-
-/* Display student details */
-void display(NODE head)
-{
-    if (head == NULL)
-    {
-        printf("List is Empty\n");
+        printf("\nLast student deleted.\n");
         return;
     }
 
-    printf("\nUSN\tNAME\tPROGRAM\tSEM\tPHONE\n");
+    p = head;
 
-    while (head != NULL)
+    while (p->next != NULL)
     {
-        printf("%s\t%s\t%s\t%d\t%s\n",
-               head->usn,
-               head->name,
-               head->prog,
-               head->sem,
-               head->phone);
-
-        head = head->next;
+        q = p;
+        p = p->next;
     }
+
+    q->next = NULL;
+    free(p);
+
+    printf("\nLast student deleted.\n");
 }
 
-/* Count the number of nodes */
-int countNodes(NODE head)
+void insertFirst()
 {
-    int count = 0;
+    Nd *n;
 
-    while (head != NULL)
-    {
-        count++;
-        head = head->next;
-    }
+    n = (Nd *)malloc(sizeof(Nd));
 
-    return count;
+    printf("\nEnter Student Details\n");
+
+    printf("Enter USN: ");
+    scanf("%s", n->USN);
+
+    printf("Enter Name: ");
+    scanf(" %[^\n]", n->Name);
+
+    printf("Enter Programme: ");
+    scanf(" %[^\n]", n->Programme);
+
+    printf("Enter Semester: ");
+    scanf("%d", &n->Sem);
+
+    printf("Enter Phone Number: ");
+    scanf("%s", n->PhNo);
+
+    n->next = head;
+    head = n;
+
+    printf("\nStudent inserted at front.\n");
+    printf("This operation represents PUSH in Stack.\n");
 }
 
-/* Main function */
+void deleteFirst()
+{
+    Nd *p;
+
+    if (head == NULL)
+    {
+        printf("\nSLL is empty. Deletion not possible.\n");
+        return;
+    }
+
+    p = head;
+
+    head = p->next;
+
+    printf("\nDeleted Student Details:\n");
+    printf("USN       : %s\n", p->USN);
+    printf("Name      : %s\n", p->Name);
+    printf("Programme : %s\n", p->Programme);
+    printf("Semester  : %d\n", p->Sem);
+    printf("Phone     : %s\n", p->PhNo);
+
+    free(p);
+
+    printf("\nThis operation represents POP in Stack.\n");
+}
+
 int main()
 {
-    NODE head = NULL;
-    int ch, n, i;
+    int choice;
 
     while (1)
     {
-        printf("\n1. Create");
-        printf("\n2. Display");
-        printf("\n3. Count");
-        printf("\n4. Insert End");
-        printf("\n5. Delete End");
-        printf("\n6. Push");
-        printf("\n7. Pop");
-        printf("\n8. Exit");
+        printf("\n\n==============================================");
+        printf("\n     SINGLY LINKED LIST - STUDENT DATA");
+        printf("\n==============================================");
 
-        printf("\nEnter Choice: ");
-        scanf("%d", &ch);
+        printf("\n1. Create SLL using Front Insertion");
+        printf("\n2. Display SLL and Count Nodes");
+        printf("\n3. Insert Student at End");
+        printf("\n4. Delete Student from End");
+        printf("\n5. Insert Student at Front (PUSH)");
+        printf("\n6. Delete Student from Front (POP)");
+        printf("\n7. Exit");
 
-        switch (ch)
+        printf("\n\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
         {
             case 1:
-                printf("No of Students: ");
-                scanf("%d", &n);
-
-                for (i = 0; i < n; i++)
-                    head = insertFront(head);
-
+                create();
                 break;
 
             case 2:
-                display(head);
+                display();
                 break;
 
             case 3:
-                printf("No of Nodes = %d\n", countNodes(head));
+                insertLast();
                 break;
 
             case 4:
-                head = insertEND(head);
+                deleteLast();
                 break;
 
             case 5:
-                head = deleteEnd(head);
+                insertFirst();
                 break;
 
             case 6:
-                head = insertFront(head);
+                deleteFirst();
                 break;
 
             case 7:
-                head = deleteFront(head);
-                break;
-
-            case 8:
-                while (head != NULL)
-                    head = deleteFront(head);
-
+                printf("\nExiting program...\n");
                 exit(0);
 
             default:
-                printf("Invalid Choice\n");
+                printf("\nInvalid choice. Try again.\n");
         }
     }
 
     return 0;
 }
-
 </textarea>
     </div>
 

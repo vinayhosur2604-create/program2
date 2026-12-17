@@ -43,26 +43,112 @@
         <span class="editor-dot green"></span>
         <span class="editor-filename">program09.c</span>
       </div>
-      <textarea class="editor-textarea" id="codeBox" spellcheck="false">/* Program 09 - Fibonacci Series */
-#include <stdio.h>
+      <textarea class="editor-textarea" id="codeBox" spellcheck="false">#include <stdio.h>
 
-int main() {
-    int n, i;
-    int first = 0, second = 1, next;
+int a[20][20], visited[20], q[20];
+int n, front = 0, rear = -1;
 
-    printf("Enter the number of terms: ");
+void dfs(int v)
+{
+    int i;
+
+    visited[v] = 1;
+    printf("%d ", v);
+
+    for(i = 1; i <= n; i++)
+    {
+        if(a[v][i] == 1 && visited[i] == 0)
+        {
+            dfs(i);
+        }
+    }
+}
+
+void bfs(int v)
+{
+    int i;
+
+    for(i = 1; i <= n; i++)
+        visited[i] = 0;
+
+    front = 0;
+    rear = -1;
+
+    visited[v] = 1;
+    q[++rear] = v;
+
+    while(front <= rear)
+    {
+        v = q[front++];
+        printf("%d ", v);
+
+        for(i = 1; i <= n; i++)
+        {
+            if(a[v][i] == 1 && visited[i] == 0)
+            {
+                visited[i] = 1;
+                q[++rear] = i;
+            }
+        }
+    }
+}
+
+int main()
+{
+    int i, j, start, choice;
+
+    printf("Enter the number of cities: ");
     scanf("%d", &n);
 
-    printf("Fibonacci series: ");
+    printf("Enter the adjacency matrix:\n");
 
-    for (i = 1; i <= n; i++) {
-        printf("%d ", first);
-        next = first + second;
-        first = second;
-        second = next;
+    for(i = 1; i <= n; i++)
+    {
+        for(j = 1; j <= n; j++)
+        {
+            scanf("%d", &a[i][j]);
+        }
     }
 
-    printf("\n");
+    do
+    {
+        printf("\n1. DFS");
+        printf("\n2. BFS");
+        printf("\n3. Exit");
+
+        printf("\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+                for(i = 1; i <= n; i++)
+                    visited[i] = 0;
+
+                printf("Enter starting city: ");
+                scanf("%d", &start);
+
+                printf("Nodes reachable using DFS: ");
+                dfs(start);
+                break;
+
+            case 2:
+                printf("Enter starting city: ");
+                scanf("%d", &start);
+
+                printf("Nodes reachable using BFS: ");
+                bfs(start);
+                break;
+
+            case 3:
+                printf("Exiting...");
+                break;
+
+            default:
+                printf("Invalid choice!");
+        }
+
+    } while(choice != 3);
 
     return 0;
 }

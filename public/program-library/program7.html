@@ -43,29 +43,239 @@
         <span class="editor-dot green"></span>
         <span class="editor-filename">program07.c</span>
       </div>
-      <textarea class="editor-textarea" id="codeBox" spellcheck="false">/* Program 07 - Prime Number Check */
-#include <stdio.h>
+      <textarea class="editor-textarea" id="codeBox" spellcheck="false">
+        #include <stdio.h>
+#include <stdlib.h>
 
-int main() {
-    int num, i, isPrime = 1;
+struct node {
+    char ssn[20], name[30], dept[20];
+    char designation[30], phno[15];
+    float sal;
+    struct node *prev, *next;
+};
 
-    printf("Enter a number: ");
-    scanf("%d", &num);
+struct node *head = NULL, *tail = NULL;
 
-    if (num <= 1)
-        isPrime = 0;
+struct node *createNode() {
+    struct node *newnode;
+    newnode = (struct node *)malloc(sizeof(struct node));
 
-    for (i = 2; i * i <= num; i++) {
-        if (num % i == 0) {
-            isPrime = 0;
-            break;
-        }
+    if (newnode == NULL) {
+        printf("Memory allocation failed!\n");
+        exit(1);
     }
 
-    if (isPrime)
-        printf("%d is a prime number.\n", num);
-    else
-        printf("%d is not a prime number.\n", num);
+    printf("Enter SSN: ");
+    scanf("%19s", newnode->ssn);
+
+    printf("Enter Name (no spaces): ");
+    scanf("%29s", newnode->name);
+
+    printf("Enter Department: ");
+    scanf("%19s", newnode->dept);
+
+    printf("Enter Designation: ");
+    scanf("%29s", newnode->designation);
+
+    printf("Enter Salary: ");
+    scanf("%f", &newnode->sal);
+
+    printf("Enter Phone Number: ");
+    scanf("%14s", newnode->phno);
+
+    newnode->prev = NULL;
+    newnode->next = NULL;
+
+    return newnode;
+}
+
+void insertEnd() {
+    struct node *newnode = createNode();
+
+    if (head == NULL) {
+        head = tail = newnode;
+    } else {
+        tail->next = newnode;
+        newnode->prev = tail;
+        tail = newnode;
+    }
+
+    printf("Employee inserted at end.\n");
+}
+
+void insertFront() {
+    struct node *newnode = createNode();
+
+    if (head == NULL) {
+        head = tail = newnode;
+    } else {
+        newnode->next = head;
+        head->prev = newnode;
+        head = newnode;
+    }
+
+    printf("Employee inserted at front.\n");
+}
+
+void deleteFront() {
+    struct node *temp;
+
+    if (head == NULL) {
+        printf("DLL is empty.\n");
+        return;
+    }
+
+    temp = head;
+
+    if (head == tail) {
+        head = tail = NULL;
+    } else {
+        head = head->next;
+        head->prev = NULL;
+    }
+
+    printf("Deleted employee SSN: %s\n", temp->ssn);
+    free(temp);
+}
+
+void deleteEnd() {
+    struct node *temp;
+
+    if (tail == NULL) {
+        printf("DLL is empty.\n");
+        return;
+    }
+
+    temp = tail;
+
+    if (head == tail) {
+        head = tail = NULL;
+    } else {
+        tail = tail->prev;
+        tail->next = NULL;
+    }
+
+    printf("Deleted employee SSN: %s\n", temp->ssn);
+    free(temp);
+}
+
+void display() {
+    struct node *temp;
+    int count = 0;
+
+    if (head == NULL) {
+        printf("DLL is empty. Node count = 0\n");
+        return;
+    }
+
+    temp = head;
+
+    printf("\nEmployee Details:\n");
+
+    while (temp != NULL) {
+        printf("\nSSN: %s", temp->ssn);
+        printf("\nName: %s", temp->name);
+        printf("\nDepartment: %s", temp->dept);
+        printf("\nDesignation: %s", temp->designation);
+        printf("\nSalary: %.2f", temp->sal);
+        printf("\nPhone: %s\n", temp->phno);
+
+        count++;
+        temp = temp->next;
+    }
+
+    printf("\nNumber of nodes = %d\n", count);
+}
+
+int main() {
+    int choice, n, i, dqchoice;
+
+    while (1) {
+        printf("\n\n--- DOUBLY LINKED LIST MENU ---\n");
+        printf("1. Create DLL using end insertion\n");
+        printf("2. Display DLL and count nodes\n");
+        printf("3. Insert at end\n");
+        printf("4. Delete at end\n");
+        printf("5. Insert at front\n");
+        printf("6. Delete at front\n");
+        printf("7. Demonstrate de-queue operations\n");
+        printf("8. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter number of employees: ");
+                scanf("%d", &n);
+
+                if (n <= 0) {
+                    printf("Enter a positive number.\n");
+                    break;
+                }
+
+                for (i = 0; i < n; i++) {
+                    printf("\nEmployee %d:\n", i + 1);
+                    insertEnd();
+                }
+                break;
+
+            case 2:
+                display();
+                break;
+
+            case 3:
+                insertEnd();
+                break;
+
+            case 4:
+                deleteEnd();
+                break;
+
+            case 5:
+                insertFront();
+                break;
+
+            case 6:
+                deleteFront();
+                break;
+
+            case 7:
+                printf("\n1. Insert Front");
+                printf("\n2. Insert Rear");
+                printf("\n3. Delete Front");
+                printf("\n4. Delete Rear");
+                printf("\nEnter deque choice: ");
+                scanf("%d", &dqchoice);
+
+                switch (dqchoice) {
+                    case 1:
+                        insertFront();
+                        break;
+                    case 2:
+                        insertEnd();
+                        break;
+                    case 3:
+                        deleteFront();
+                        break;
+                    case 4:
+                        deleteEnd();
+                        break;
+                    default:
+                        printf("Invalid de-queue choice.\n");
+                }
+                break;
+
+            case 8:
+                while (head != NULL) {
+                    deleteFront();
+                }
+                printf("Exiting program.\n");
+                return 0;
+
+            default:
+                printf("Invalid choice. Try again.\n");
+        }
+    }
 
     return 0;
 }

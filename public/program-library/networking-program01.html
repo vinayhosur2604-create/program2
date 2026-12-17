@@ -37,20 +37,7 @@
     <p class="program-subheading">What is a Computer Network?</p>
 
     <div class="note-card">
-      <p>
-        A computer network is a group of two or more computers connected together so they can
-        share information and resources. The connection can be made with cables, such as
-        ethernet, or wirelessly, such as Wi-Fi. Every device on a network is called a node, and
-        the computers people use directly, like desktops and laptops, are called hosts or
-        workstations.
-      </p>
-      <p>
-        Networks exist so that data can travel quickly between machines. When you open a
-        website, send an email, or print to a shared printer, your computer is taking part in
-        networking. The hardware that makes this possible includes network interface cards,
-        switches, routers, and the transmission media between them, while software such as
-        network protocols sets the rules for how the data moves.
-      </p>
+     Aim<br> Configure IP addresses on systems and test communication using ping. Demonstrate successful and failed connectivity cases.<br> Procedure •<br> Step 1: Open Cisco Packet Tracer. <br>• Step 2: Place two PCs (PC0 and PC1) and one switch in the workspace. <br>• Step 3: Connect both PCs to the switch using Copper StraightThrough cables. <br>• Step 4: Configure the IP address of PC0: PC0 → Desktop → IP Configuration Enter: IP Address      : 192.168.1.10 Subnet Mask     : 255.255.255.0 <br>• Step 5: Configure PC1: IP Address      : 192.168.1.20 Subnet Mask     : 255.255.255.0 • Step 6: Open PC0 → Desktop → Command Prompt Verify the configuration using ipconfig <br>• Step 7: Test connectivity between PC0 and PC1 using ping 192.168.1.20 <br>• Step 8: Observe the ping response and verify successful communication. <br>• Step 9: Demonstrate a failed connectivity case by changing the IP address of PC1 to 192.168.2.20. Keep the subnet mask 255.255.255.0. Then execute ping 192.168.2.20. Observe that communication fails because PC0 and PC1 are now in different networks and no router is present.<br> • Step 10: Restore PC1's IP address 192.168.1.20 and test again ping 192.168.1.20. Verify that communication is restored.<br> Observation <br>Case 1 – Successful Connectivity Configuration: PC0 → 192.168.1.10 PC1 → 192.168.1.20 Mask → 255.255.255.0 Command: ping 192.168.1.20 Observation: Pinging 192.168.1.20 with 32 bytes of data: Reply from 192.168.1.20: bytes=32 time<1ms TTL=128 Reply from 192.168.1.20: bytes=32 time<1ms TTL=128 Reply from 192.168.1.20: bytes=32 time<1ms TTL=128 Reply from 192.168.1.20: bytes=32 time<1ms TTL=128 Packets: Sent = 4, Received = 4, Lost = 0 (0% loss) Inference: All four packets were successfully received, indicating successful connectivity between PC0 and PC1.<br> Case 2 – Failed Connectivity Change PC1's IP address to: 192.168.2.20 Subnet mask: 255.255.255.0 Now execute ping 192.168.2.20 Observation: The ping does not receive a successful reply. Inference: PC0 (192.168.1.10/24) and PC1 (192.168.2.20/24) belong to different networks. Since no router is configured between the networks, communication cannot take place. Troubleshooting The connectivity problem was identified by checking the IP configuration of the systems. The incorrect IP address of PC1 was corrected from 192.168.2.20 to 192.168.1.20 After correcting the configuration, the ping command was executed again and successful communication was obtained.<br> Result <br>The IP addresses were successfully configured on the systems using Cisco Packet Tracer. Connectivity was verified using the ping command, and both successful and failed connectivity cases were demonstrated. The failed connectivity was diagnosed and corrected by restoring the appropriate IP configuration.
     </div>
 
     <div class="note-image">
