@@ -43,27 +43,50 @@
         <span class="editor-dot green"></span>
         <span class="editor-filename">Program10.java</span>
       </div>
-      <textarea class="editor-textarea" id="codeBox" spellcheck="false">public class Program10 {
-    static class Student {
-        String name;
-        int marks;
-
-        Student(String name, int marks) {
-            this.name = name;
-            this.marks = marks;
-        }
-
-        void display() {
-            System.out.println("Name: " + name + ", Marks: " + marks);
-        }
-    }
-
-    public static void main(String[] args) {
-        Student s1 = new Student("Asha", 88);
-        Student s2 = new Student("Ravi", 74);
-        s1.display();
-        s2.display();
-    }
+      <textarea class="editor-textarea" id="codeBox" spellcheck="false">class Task1 implements Runnable {
+ public void run() {
+ try {
+ while (true) {
+ System.out.println("Good Morning");
+ Thread.sleep(1000);
+ }
+ } catch (InterruptedException e) {
+ System.out.println(e);
+ }
+ }
+} 
+class Task2 implements Runnable {
+ public void run() {
+ try {
+ while (true) {
+ System.out.println("Hello");
+ Thread.sleep(2000);
+ }
+ } catch (InterruptedException e) {
+ System.out.println(e);
+ } }
+} 
+class Task3 implements Runnable {
+ public void run() {
+ try {
+ while (true) {
+ System.out.println("Welcome");
+ Thread.sleep(3000);
+ }
+ } catch (InterruptedException e) {
+ System.out.println(e);
+ }
+ }
+}
+public class RunnableDemo {
+ public static void main(String[] args) {
+ Thread t1 = new Thread(new Task1());
+ Thread t2 = new Thread(new Task2());
+ Thread t3 = new Thread(new Task3());
+ t1.start();
+ t2.start();
+ t3.start();
+ }
 }
 </textarea>
     </div>
