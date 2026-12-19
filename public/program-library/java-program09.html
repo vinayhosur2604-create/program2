@@ -45,19 +45,31 @@
       </div>
       <textarea class="editor-textarea" id="codeBox" spellcheck="false">import java.util.Scanner;
 
-public class Program09 {
+class DivisionByZeroException extends Exception {
+    public DivisionByZeroException(String message) {
+        super(message);
+    }
+}
+
+public class DivisionDemo {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.print("Enter a sentence: ");
-        String text = sc.nextLine().toLowerCase();
-        int vowels = 0;
-        for (char ch : text.toCharArray()) {
-            if ("aeiou".indexOf(ch) != -1) {
-                vowels++;
+        try {
+            System.out.print("Enter Numerator: ");
+            int numerator = sc.nextInt();
+            System.out.print("Enter Denominator: ");
+            int denominator = sc.nextInt();
+            if (denominator == 0) {
+                throw new DivisionByZeroException("Division by Zero is not allowed.");
             }
+            int result = numerator / denominator;
+            System.out.println("Result = " + result);
+        } catch (DivisionByZeroException e) {
+            System.out.println("Exception: " + e.getMessage());
+        } finally {
+            System.out.println("Finally block executed.");
+            sc.close();
         }
-        System.out.println("Number of vowels: " + vowels);
-        sc.close();
     }
 }
 </textarea>
