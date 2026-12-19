@@ -43,31 +43,23 @@
         <span class="editor-dot green"></span>
         <span class="editor-filename">Program08.java</span>
       </div>
-      <textarea class="editor-textarea" id="codeBox" spellcheck="false">import java.util.Arrays;
-
-public class Program08 {
-    public static void main(String[] args) {
-        int[] arr = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
-        int key = 23;
-        int low = 0, high = arr.length - 1, index = -1;
-        while (low <= high) {
-            int mid = (low + high) / 2;
-            if (arr[mid] == key) {
-                index = mid;
-                break;
-            } else if (arr[mid] < key) {
-                low = mid + 1;
-            } else {
-                high = mid - 1;
-            }
-        }
-        System.out.println("Array: " + Arrays.toString(arr));
-        if (index != -1) {
-            System.out.println(key + " found at index " + index);
-        } else {
-            System.out.println(key + " not found");
-        }
-    }
+      <textarea class="editor-textarea" id="codeBox" spellcheck="false">MyClass.java
+package mypack;
+public class MyClass
+{
+ public void display()
+ {
+ System.out.println("Welcome to mypack package");
+ }
+}
+PackageDemo.java
+import mypack.MyClass;
+public class PackageDemo
+{
+ public static void main(String[] args) {
+ MyClass obj = new MyClass();
+ obj.display();
+ }
 }
 </textarea>
     </div>
