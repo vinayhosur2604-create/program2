@@ -43,44 +43,51 @@
         <span class="editor-dot green"></span>
         <span class="editor-filename">Program03.java</span>
       </div>
-      <textarea class="editor-textarea" id="codeBox" spellcheck="false">public class Employee {      // Pr2
-    int emp_id;
-    String name;
-    double salary;
-
-    Employee(int e, String n, double s){
-        emp_id = e;
-        name = n;
-        salary = s;
-    }
-    void display()
-    {
-        System.out.println("Employee Detalis: ");
-        System.out.println("Employee ID: " +emp_id);
-        System.out.println("Employee Name: " +name);
-        System.out.println("Employee Salary: " +salary);
-    }
-    void incr(int ip){
-        salary = salary + (salary* ip/100);
-    }
-    void inc_display()
-    {
-        System.out.println();
-        System.out.println("Employee Detalis After Increment: ");
-        System.out.println("Employee ID: " +emp_id);
-        System.out.println("Employee Name: " +name);
-        System.out.println("Employee Salary: " +salary);
-    }
-    public static void main(String[] args) {
-        Employee obj = new Employee(1 ,"Sai", 5000);
-        obj.display();
-        obj.incr(5);
-        obj.inc_display();
-    }
+      <textarea class="editor-textarea" id="codeBox" spellcheck="false">class Thread1 extends Thread {
+ public void run() {
+ try {
+ while (true) {
+ System.out.println("Good Morning");
+ Thread.sleep(1000);
+ }
+ } catch (InterruptedException e) {
+ System.out.println(e);
+ }
+ }
+} 
+class Thread2 extends Thread {
+ public void run() {
+ try {
+ while (true) {
+ System.out.println("Hello");
+ Thread.sleep(2000);
+ }
+ } catch (InterruptedException e) {
+ System.out.println(e);
+ }
+ } } 
+class Thread3 extends Thread {
+ public void run() {
+ try {
+ while (true) {
+ System.out.println("Welcome");
+ Thread.sleep(3000);
+ }
+ } catch (InterruptedException e) {
+ System.out.println(e);
+ }
+ }
+} 
+public class ThreadDemo {
+ public static void main(String[] args) {
+ Thread1 t1 = new Thread1();
+ Thread2 t2 = new Thread2();
+ Thread3 t3 = new Thread3();
+ t1.start();
+ t2.start();
+ t3.start();
+ }
 }
-
-
-Pr2
 </textarea>
     </div>
 
